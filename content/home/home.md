@@ -1,58 +1,23 @@
 ---
-intro:
-  avatar: "avatar-196.jpg"
-  avatarAlt: "Antonina Khisametdinova"
-  name: |-
-    Antonina,
-    Staff UX designer
-  headlineMuted: "End-to-end product design"
-  headlinePrimary: "for industrial and deep-tech sectors"
-  sectors:
-    - icon: "renewable"
-      label: "Renewable energy"
-    - icon: "oilgas"
-      label: "Oil & gas"
-    - icon: "extraction"
-      label: "Resource extraction"
-    - icon: "utilities"
-      label: "Utilities"
-    - icon: "medtech"
-      label: "MedTech"
-    - icon: "agritech"
-      label: "AgriTech"
-  links:
-    - icon: "github"
-      label: "Github"
-      href: "https://github.com/ninadiz"
-    - icon: "telegram"
-      label: "Telegram"
-      href: "https://t.me/ninadiz"
-    - icon: "linkedin"
-      label: "Linkedin"
-      href: "https://www.linkedin.com/in/ninadiz/"
-
-cases:
-
-  - case: "refilling-ftue"
-    title: "Maintenance wizards cut refilling-related support requests from 80% to zero."
-    media: "refilling-ftue/home-card.webm"
-    color: "#DCDCDC"
-    hoverColor: "#081499"
-    hoverMetaColor: "#13BDD7"
-
-  - link: "/experience"
-    meta: "Experience"
-    title: "Career timeline: companies, roles and projects."
-    media: ""
-    color: ""
-    hoverColor: ""
-    hoverMetaColor: ""
-
+hero: ["End-to-End", "Product Design", "for", "Heavy Industry"]
+work: "`Selected Work"
+allCases: "View All Cases"
+social:
+  - { label: GitHub, icon: github, href: "https://github.com/ninadiz" }
+  - { label: Telegram, icon: telegram, href: "https://t.me/ninadiz" }
+  - { label: LinkedIn, icon: linkedin, href: "https://www.linkedin.com/in/ninadiz/" }
+about:
+  intro: "Hi! Since you’ve scrolled this far, you are interested in getting to know me better."
+  body: "I'm Antonina – the role I play on each project is a mix of UX, CX and UI design with a strong focus on usability."
+  action: "Check If I Meet the Job Requirements"
 contact:
-  headline: "Let's work together"
-  links:
-    - label: "ninadiz2291@gmail.com"
-      href: "mailto:ninadiz2291@gmail.com"
-    - label: "Telegram @ninadiz"
-      href: "https://t.me/ninadiz"
+  title: "Let’s Get In Touch"
+  intro: "I’m open to on-site work or a full-time remote contract."
+  body: "If my approach feels right for your team, I’d love to connect."
+  email: "ninadiz2291@gmail.com"
+  call: "Book a Call"
+  subject: "Schedule a call"
+  emailLabel: "Email"
+  author: "Antonina Khisametdinova"
+  top: "Back To Top"
 ---

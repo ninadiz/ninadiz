@@ -1,58 +1,23 @@
 ---
-intro:
-  avatar: "avatar-196.jpg"
-  avatarAlt: "Антонина Хисаметдинова"
-  name: |-
-    Антонина,
-    Staff UX-дизайнер
-  headlineMuted: "Полный цикл проектирования и дизайна интерфейсов"
-  headlinePrimary: "для промышленности и deep-tech отраслей"
-  sectors:
-    - icon: "renewable"
-      label: "Возобновляемая энергетика"
-    - icon: "oilgas"
-      label: "Нефть и газ"
-    - icon: "extraction"
-      label: "Добыча ресурсов"
-    - icon: "utilities"
-      label: "Коммунальная инфраструктура"
-    - icon: "medtech"
-      label: "MedTech"
-    - icon: "agritech"
-      label: "AgriTech"
-  links:
-    - icon: "github"
-      label: "Github"
-      href: "https://github.com/ninadiz"
-    - icon: "telegram"
-      label: "Telegram"
-      href: "https://t.me/ninadiz"
-    - icon: "linkedin"
-      label: "Linkedin"
-      href: "https://www.linkedin.com/in/ninadiz/"
-
-cases:
-
-  - case: "refilling-ftue"
-    title: "Пошаговые инструкции снизили долю обращений по рефилингу с 80% до нуля."
-    media: "refilling-ftue/home-card.webm"
-    color: "#DCDCDC"
-    hoverColor: "#081499"
-    hoverMetaColor: "#13BDD7"
-
-  - link: "/experience"
-    meta: "Опыт"
-    title: "Мой профессиональный путь в компаниях и проектах."
-    media: ""
-    color: ""
-    hoverColor: ""
-    hoverMetaColor: ""
-
+hero: ["Сквозной", "дизайн продуктов", "для", "промышленности"]
+work: "`Избранные работы"
+allCases: "Все кейсы"
+social:
+  - { label: GitHub, icon: github, href: "https://github.com/ninadiz" }
+  - { label: Telegram, icon: telegram, href: "https://t.me/ninadiz" }
+  - { label: LinkedIn, icon: linkedin, href: "https://www.linkedin.com/in/ninadiz/" }
+about:
+  intro: "Привет! Раз вы долистали до этого места, давайте познакомимся поближе."
+  body: "Я Антонина. В каждом проекте я совмещаю UX, CX и UI и уделяю особое внимание удобству продукта."
+  action: "Подхожу ли я для вашей вакансии?"
 contact:
-  headline: "Давайте работать вместе"
-  links:
-    - label: "ninadiz2291@gmail.com"
-      href: "mailto:ninadiz2291@gmail.com"
-    - label: "Telegram @ninadiz"
-      href: "https://t.me/ninadiz"
+  title: "Давайте на связи"
+  intro: "Я открыта к работе в офисе или удалённо с полной занятостью."
+  body: "Если мой подход близок вашей команде, буду рада познакомиться."
+  email: "ninadiz2291@gmail.com"
+  call: "Договориться о звонке"
+  subject: "Давайте созвонимся"
+  emailLabel: "Почта"
+  author: "Антонина Хисаметдинова"
+  top: "Наверх"
 ---
