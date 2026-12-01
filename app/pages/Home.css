@@ -276,8 +276,9 @@
   .home-wrap { width: calc(100% - 40px); }
   .home-hero {
     --hero-font-size: clamp(32px, 8.2vw, 62px);
-    height: 100dvh;
-    height: round(100dvh, 2px);
+    /* Keep the heading in place as mobile browser controls retract. */
+    height: 100svh;
+    height: round(100svh, 2px);
     padding-block: 100px 20px;
   }
   .home-work { padding-block: 32px; }
