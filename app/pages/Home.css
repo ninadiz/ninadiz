@@ -274,8 +274,12 @@
 .home-about .home-button { margin-top: 40px; }
 @media (max-width: 760px) {
   .home-wrap { width: calc(100% - 40px); }
-  .home-hero { padding-block: 100px 32px; }
-  .home-hero { --hero-font-size: clamp(32px, 8.2vw, 62px); }
+  .home-hero {
+    --hero-font-size: clamp(32px, 8.2vw, 62px);
+    height: 100dvh;
+    height: round(100dvh, 2px);
+    padding-block: 100px 20px;
+  }
   .home-work { padding-block: 32px; }
   .home-work-heading { flex-wrap: wrap; }
   .home-work-heading h2 { margin-top: 0; }

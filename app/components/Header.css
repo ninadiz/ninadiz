@@ -190,6 +190,11 @@
   .site-header__toggle {
     display: inline-flex;
     height: 44px;
+    color: var(--color-text);
+  }
+
+  .site-header__toggle:hover {
+    opacity: 1;
   }
 
   .site-header__menu {
@@ -202,7 +207,7 @@
     width: min(260px, 100%);
     padding: 8px;
     border-radius: 24px;
-    background: var(--pill-bg);
+    background: var(--color-surface);
     box-shadow: 0 8px 32px rgb(var(--color-overlay-rgb) / 0.149);
     pointer-events: auto;
   }
