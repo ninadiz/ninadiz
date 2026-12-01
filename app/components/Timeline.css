@@ -5,11 +5,11 @@
      out of <body> and the smooth scroll stops short of the last card. */
   display: flow-root;
   --stack-offset: 64px;
-  --card-radius: 12.5px; /* same corner as the header menu */
-  /* space above the first card: the page title (121px from the top, 48px
+  --card-radius: 13px; /* same corner as the header menu */
+  /* space above the first card: the page title (120px from the top, 48px
      tall) and 10px under it. The card's own 64px top padding brings the
      first entry's text 74px under the title, the same gap as on Cases */
-  --timeline-top: 179px;
+  --timeline-top: 178px;
   --peek: 180px; /* how much of the second card shows on the first screen */
 }
 
@@ -21,17 +21,17 @@
 /* Desktop: the panel takes about 2/3 of the window, up to 720px, and is centered. */
 .timeline {
   width: calc(100% * 2 / 3);
+  width: round(calc(100% * 2 / 3), 1px);
   max-width: 720px;
   margin: 10px auto var(--stack-end-space);
   border-radius: var(--card-radius);
   overflow: clip;
 }
 
-/* the title column: 1024px like on Cases, title 121px from the top */
+/* Align the title with the header menu. */
 .timeline-panel__head {
-  width: min(1024px, 100% - 2 * var(--gutter));
-  margin: 0 auto;
-  padding-top: 121px;
+  margin-inline: var(--header-inset);
+  padding-top: 120px;
 }
 
 /* Free space after the last card, so scrolling does not stop with the card
@@ -39,7 +39,7 @@
    the Figma layout). Below 1024px the footer is in the flow and brings its own
    117px gap. */
 .timeline-panel {
-  --stack-end-space: 245px;
+  --stack-end-space: 244px;
 }
 
 @media (max-width: 760px) {
@@ -62,5 +62,5 @@
 
 /* Experience page: grey page and cards, white menu. */
 .page-experience {
-  --card-bg: #f0f0f0;
+  --card-bg: var(--color-bg);
 }

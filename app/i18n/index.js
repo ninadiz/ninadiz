@@ -1,10 +1,11 @@
 import en from "./en.json";
 import ru from "./ru.json";
 
-export const locale = /^\/ru(?:\/|$)/.test(window.location.pathname) ? "ru" : "en";
-const messages = locale === "ru" ? ru : en;
-export const t = (key) => messages[key];
+export const getLocale = () => /^\/ru(?:\/|$)/.test(window.location.pathname) ? "ru" : "en";
+export const t = (key) => (getLocale() === "ru" ? ru : en)[key];
+
+export const pagePath = pathname => pathname.replace(/^\/ru(?=\/|$)/, "") || "/";
 
 export function localizedHref(href) {
-  return locale === "ru" && /^\/(?!\/)/.test(href) ? "/ru" + href : href;
+  return getLocale() === "ru" && /^\/(?!\/)/.test(href) ? "/ru" + href : href;
 }

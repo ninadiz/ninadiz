@@ -1,4 +1,4 @@
-import { locale } from "../i18n/index.js";
+import { getLocale } from "../i18n/index.js";
 import { load } from "js-yaml";
 import { findPoster } from "./poster.js";
 
@@ -38,12 +38,17 @@ function resolveImage(image) {
   return lookupImage(image) ?? image;
 }
 
-const source = timelineModules[`/content/timeline/timeline${locale === "ru" ? ".ru" : ""}.md`];
-const frontmatterMatch = source?.match(/^---\n([\s\S]*?)\n---/);
-const data = frontmatterMatch ? load(frontmatterMatch[1]) : {};
+function loadTimeline(locale) {
+  const source = timelineModules[`/content/timeline/timeline${locale === "ru" ? ".ru" : ""}.md`];
+  const frontmatterMatch = source?.match(/^---\n([\s\S]*?)\n---/);
+  const data = frontmatterMatch ? load(frontmatterMatch[1]) : {};
 
-export const timelineItems = (data.items ?? []).map((item) => ({
-  ...item,
-  image: resolveImage(item.image),
-  imagePoster: findPoster(item.image, lookupImage),
-}));
+  return (data.items ?? []).map((item) => ({
+    ...item,
+    image: resolveImage(item.image),
+    imagePoster: findPoster(item.image, lookupImage),
+  }));
+}
+
+const timelines = { en: loadTimeline("en"), ru: loadTimeline("ru") };
+export const getTimelineItems = () => timelines[getLocale()];

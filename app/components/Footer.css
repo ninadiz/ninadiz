@@ -1,39 +1,37 @@
 .site-footer {
-  position: fixed;
-  bottom: var(--page-padding);
-  left: var(--page-padding);
-  right: var(--page-padding);
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  z-index: 1;
+  min-height: 600px;
+  font-size: clamp(24px, 2.23vw, 32px);
+  font-size: round(clamp(24px, 2.23vw, 32px), 1px);
+  line-height: 1.1875;
+  line-height: round(1.1875em, 2px);
+  background: black;
+  color: white;
+  padding-top: 64px;
+  font-weight: 600;
 }
-
-.site-footer__social {
-  --underline-offset: 3px;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+.site-footer h2 { font: inherit; }
+.site-footer a { color: inherit; }
+.site-footer a, .site-footer-colophon span { width: calc-size(fit-content, round(up, size, 1px)); }
+.site-footer-links {
+  display: grid;
+  grid-template-columns: 45.7% auto;
+  grid-template-columns: round(45.7%, 1px) auto;
+  margin-top: 56px;
 }
-
-.site-footer__social a {
-  font-size: 11px;
-  line-height: 13.2px;
-  color: var(--color-text);
-  text-decoration: underline;
-  text-decoration-color: var(--color-underline);
-  text-decoration-thickness: var(--underline-thickness);
-  text-underline-offset: var(--underline-offset);
+.site-footer-links > div { display: grid; justify-items: start; align-content: start; gap: 4px; }
+.site-footer-colophon {
+  border-top: 1px solid #1c1d1f;
+  margin-top: 112px;
+  padding-top: 15px;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: .25px;
+  font-weight: 500;
 }
-
+.site-footer-colophon .home-wrap { display: flex; justify-content: space-between; }
 
 @media (max-width: 760px) {
-  .site-footer {
-    position: static;
-    /* White gap under the timeline panel so the last card's rounded bottom
-       stays visible (117px, as in the Figma layout). */
-    margin-top: 117px;
-    padding: var(--space-5) var(--page-padding) var(--page-padding);
-    background: var(--color-bg);
-  }
+  .site-footer { min-height: auto; padding-block: 48px 32px; }
+  .site-footer-links { gap: 12px; }
+  .site-footer-colophon { margin-top: 64px; }
 }

@@ -4,13 +4,16 @@
   Values are plain CSS custom properties, no framework prefixes.
 */
 :root {
-  /* colors */
-  --color-bg: #f0f0f0;
+  /* Cool neutrals follow the 210° hue of the hero industry labels. */
+  --color-hero-muted: #8d9399;
+  --color-panel: #dadcde;
+  --color-overlay-rgb: 0 15 30;
+  --color-bg: #eff0f1;
   --color-surface: #ffffff;
   --color-text: #000000;
-  --color-text-muted: rgba(0, 0, 0, 0.6);
+  --color-text-muted: rgb(var(--color-overlay-rgb) / 0.638);
   --color-line: #000000;
-  --color-underline: rgba(0, 0, 0, 0.18);
+  --color-underline: rgb(var(--color-overlay-rgb) / 0.192);
 
   /* underline */
   --underline-thickness: 1px;
@@ -20,15 +23,16 @@
   --font-heading: var(--font-sans);
   --font-sans: "Inter Variable", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --text-xs: 12px;
-  --leading-xs: 14.4px;
+  --leading-xs: 14px;
   --text-lg: 22px;
-  --leading-lg: 26.4px;
+  --leading-lg: 26px;
   --text-xl: 32px;
-  --leading-xl: 38.4px;
+  --leading-xl: 38px;
   --text-2xl: 36px;
-  --leading-2xl: 43.2px;
+  --leading-2xl: 44px;
   --tracking: normal;
   --weight-regular: 400;
+  --weight-heading: 600;
 
   /* spacing scale */
   --space-1: 5px;
@@ -46,7 +50,16 @@
   /* layout */
   --page-padding: 20px;
   --gutter: 20px; /* side offset of the home header, hero and timeline panel */
+  --header-inset: max(8.333333%, calc((100% - 1200px) / 2));
   --content-max-width: 520px;
+}
+
+@supports (inset: round(1%, 1px)) {
+  :root { --header-inset: round(max(8.333333%, calc((100% - 1200px) / 2)), 1px); }
+}
+
+@media (max-width: 760px) {
+  :root { --header-inset: var(--gutter); }
 }
 
 @font-face {

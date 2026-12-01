@@ -1,5 +1,4 @@
-/* "home / <page>": "home /" is muted, "/" and the page name are italic, the
-   page name a step heavier. Same size and place on every page that has it. */
+/* "home /" is muted. The slash and page name are italic. */
 .page-title {
   display: flex;
   flex-wrap: wrap;
@@ -7,8 +6,10 @@
   font-family: var(--font-heading);
   font-size: 40px;
   line-height: 48px;
-  font-weight: var(--weight-regular);
+  font-weight: var(--weight-heading);
 }
+
+.page-title > * { width: calc-size(fit-content, round(up, size, 1px)); }
 
 .page-title em {
   font-style: italic;
@@ -26,8 +27,4 @@
 .page-title__home:hover {
   color: var(--color-text);
   text-decoration: none;
-}
-
-.page-title__current {
-  font-weight: 500;
 }

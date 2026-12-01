@@ -1,4 +1,5 @@
-import { locale, t } from "../i18n/index.js";
+import { X } from "lucide-react";
+import { getLocale, localizedHref, pagePath, t } from "../i18n/index.js";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { LanguageLink } from "../i18n/LanguageLink.jsx";
@@ -7,10 +8,10 @@ import cvEn from "../../content/CV/Antonina CV (EN).pdf?url";
 import cvRu from "../../content/CV/Antonina CV (RU).pdf?url";
 
 const ITEMS = [
-  { to: "/", label: t("home") },
-  { to: "/skills", label: t("skills") },
-  { to: "/cases", label: t("cases") },
-  { to: "/experience", label: t("experience") },
+  { to: "/", label: "home" },
+  { to: "/skills", label: "skills" },
+  { to: "/cases", label: "cases" },
+  { to: "/experience", label: "experience" },
 ];
 
 // Pill backgrounds are drawn in one SVG behind the links, ported from
@@ -131,6 +132,7 @@ function useScrollFade(headerRef) {
 }
 
 function SiteHeader({ pathname }) {
+  const locale = getLocale();
   const [hovered, setHovered] = useState(null);
   const [open, setOpen] = useState(false);
   const navRef = useRef(null);
@@ -172,7 +174,7 @@ function SiteHeader({ pathname }) {
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >
-        {open ? t("close") : t("menu")}
+        {open ? t("close") : "menu"}
       </button>
       <div className="site-header__menu">
       <nav
@@ -187,7 +189,7 @@ function SiteHeader({ pathname }) {
         {ITEMS.map((item, i) => (
           <Link
             key={item.to}
-            to={item.to}
+            to={localizedHref(item.to)}
             className={
               "site-header__pill" +
               (i === activeIndex ? " is-active" : "") +
@@ -196,7 +198,7 @@ function SiteHeader({ pathname }) {
             aria-current={i === activeIndex ? "page" : undefined}
             onMouseEnter={() => setHovered(i)}
           >
-            <span className="site-header__label">{item.label}</span>
+            <span className="site-header__label">{t(item.label)}</span>
           </Link>
         ))}
       </nav>
@@ -215,12 +217,21 @@ function SiteHeader({ pathname }) {
   );
 }
 
-// A case study has no menu, only a cross that returns to the home page.
 export default function Header() {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const pathname = pagePath(location.pathname);
+  const origin = location.state?.caseOrigin;
   if (pathname.startsWith("/cases/")) {
     return (
-      <><LanguageLink casePage /><Link className="site-close" to="/" aria-label={t("closeCase")} /></>
+      <header className="site-header site-header--case">
+        <div className="site-header__actions">
+          <LanguageLink casePage />
+          <Link className="site-header__btn" to={origin?.url ?? localizedHref("/")}
+            replace state={{ caseReturn: origin }} aria-label={t("closeCase")}>
+            <X size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </header>
     );
   }
   return <SiteHeader pathname={pathname} />;

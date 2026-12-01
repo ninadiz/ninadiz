@@ -1,14 +1,8 @@
 # Home page
 
-The home page (`/`) is a horizontal lane of cards: the intro, one card per case study, and the contact card. All of their text and media live in [`content/home/home.md`](home.md), so editing the home page never requires touching React code.
+The headline and rotating industry images are documented in the [hero authoring guide](../hero/README.md). Edit the remaining home sections (work, social links, about and contact) in [home.md](home.md) and [home.ru.md](home.ru.md).
 
-## How it works
-
-1. `app/lib/home.js` reads `home.md` at build time and parses its YAML frontmatter with `js-yaml`.
-2. It resolves media paths against [`content/home/src/`](src) and pulls each case card's client and year from the case itself.
-3. `app/pages/Home.jsx` renders the cards in this order: intro, the cases in the order of `cases`, contact.
-
-The file contains only a YAML frontmatter block with three sections: `intro`, `cases` and `contact`.
+The following card-lane format documents the earlier homepage.
 
 ## Format
 

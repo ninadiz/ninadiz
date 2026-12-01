@@ -10,11 +10,8 @@
   height: 40px;
   border-radius: 50%;
   background: var(--color-bg);
-  /* slightly grey at rest, black on hover. A solid grey rather than
-     translucent black, so lines that cross (blades over the hub, the mast
-     on the ground) do not show darker overlaps. #666 is the 60% black of
-     the muted text on white. */
-  color: #666;
+  /* Opaque strokes keep intersecting lines the same shade. */
+  color: #61676d;
   transition:
     transform 0.15s ease-in,
     color 0.15s ease-in;

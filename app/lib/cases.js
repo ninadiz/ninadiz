@@ -1,5 +1,5 @@
-import { locale } from "../i18n/index.js";
-import { load } from "js-yaml";
+import { getLocale } from "../i18n/index.js";
+import { parseCase } from "./parseCase.js";
 import { findPoster } from "./poster.js";
 
 const VIDEO_RE = /\.(mp4|webm|mov)$/i;
@@ -28,51 +28,20 @@ for (const [path, url] of Object.entries(assetModules)) {
   assetsBySlug[slug][filename] = url;
 }
 
-function parseCase(raw) {
-  const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  if (!match) {
-    return {
-      date: "",
-      title: "",
-      tags: [],
-      description: "",
-      client: "",
-      clientLogo: "",
-      clientDescription: "",
-      hidden: false,
-      focus: [],
-      content: raw,
-    };
-  }
-  const [, frontmatter, content] = match;
-  const data = load(frontmatter) ?? {};
-  return {
-    date: data.date ?? "",
-    title: data.title ?? "",
-    tags: data.tags ?? [],
-    description: data.description ?? "",
-    client: data.client ?? "",
-    clientLogo: data.clientLogo ?? "",
-    clientDescription: data.clientDescription ?? "",
-    hidden: data.hidden === true,
-    // "ux" and/or "ui": which Cases filter shows the case; empty = every filter
-    focus: [].concat(data.focus ?? []).map((f) => String(f).toLowerCase()),
-    content: content.trim(),
-  };
+const casesByLocale = { en: {}, ru: {} };
+
+for (const [path, raw] of Object.entries(markdownModules)) {
+  const englishPath = path.replace(/\.ru\.md$/, ".md");
+  if (!Object.hasOwn(markdownModules, englishPath)) continue;
+  const slug = slugFromPath(path);
+  const locale = path.endsWith(".ru.md") ? "ru" : "en";
+  casesByLocale[locale][slug] = { slug, ...parseCase(raw), assets: assetsBySlug[slug] ?? {} };
 }
 
-export const cases = Object.fromEntries(
-  Object.entries(markdownModules).filter(([path]) => path.endsWith(locale === "ru" ? "/index.ru.md" : "/index.md") && Object.hasOwn(markdownModules, path.replace(/\.ru\.md$/, ".md"))).map(([path, raw]) => {
-    const slug = slugFromPath(path);
-    return [
-      slug,
-      { slug, ...parseCase(raw), assets: assetsBySlug[slug] ?? {} },
-    ];
-  })
-);
+export const getCases = () => casesByLocale[getLocale()];
 
 export function getCase(slug) {
-  return cases[slug];
+  return getCases()[slug];
 }
 
 // The cover is the first image in the case body, the same rule the build uses

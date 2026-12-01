@@ -4,6 +4,11 @@
   box-sizing: border-box;
 }
 
+/* The footer’s back-to-top link moves focus to the page container. */
+#root:focus {
+  outline: none;
+}
+
 html,
 body {
   margin: 0;

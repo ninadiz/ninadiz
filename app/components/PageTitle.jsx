@@ -1,4 +1,4 @@
-import { t } from "../i18n/index.js";
+import { localizedHref, t } from "../i18n/index.js";
 import { Link } from "react-router-dom";
 // "/ <page>" is italic: the italic face is loaded only by pages with this title
 import "@fontsource-variable/inter/opsz-italic.css";
@@ -10,7 +10,7 @@ export default function PageTitle({ children }) {
   return (
     <h1 className="page-title">
       <span className="page-title__trail">
-        <Link className="page-title__home" to="/">{t("home").toLowerCase()}</Link> <em>/</em>
+        <Link className="page-title__home" to={localizedHref("/")}>{t("home").toLowerCase()}</Link> <em>/</em>
       </span>
       <em className="page-title__current">{children}</em>
     </h1>

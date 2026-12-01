@@ -4,9 +4,12 @@ Developer notes for ninadiz.tech, the personal product design portfolio (a caree
 
 Content authoring guides:
 
+- [Home hero](content/hero/README.md)
 - [Home page](content/home/README.md)
 - [Experience page timeline](content/timeline/README.md)
 - [Case studies, including how to add a new one](content/cases/cases.md)
+
+Keep each independently authored content section in its own folder under `content/`. Store its Markdown and sibling `.ru.md` translation together, with section media in a local `src/` subfolder. For a new bilingual section, add its English Markdown path to the translation review patterns in `scripts/i18n/release.py`.
 
 ## Tech stack
 
@@ -23,6 +26,8 @@ Content authoring guides:
 | Analytics | Google Analytics (gtag snippet in `index.html`; each page sets its tab title and sends its page view through `usePage` in `app/lib/page.js`) |
 
 Plain CSS, one file per component, driven by design tokens in `app/styles/tokens.css`. No CSS framework.
+
+Element heights and line heights must be multiples of 2 CSS pixels. Round responsive heights to the nearest 2px.
 
 The font is Inter 4, self-hosted from `@fontsource-variable/inter` with the optical size axis (`opsz.css`, and `opsz-italic.css` for the italic in page titles). Large text automatically gets the tighter display design, the same as Inter Variable in Figma.
 
@@ -69,7 +74,10 @@ DEPLOY.md                 How the site is built and deployed (no hosting details
 .htaccess                 Apache fallback to index.html, copied to dist/ by vite.config.js
 plan/                     Working plans
 content/                  All site content
-  home/                     Home page
+  hero/                     Home headline and rotating industries
+    hero.md / hero.ru.md      Heading text and industry labels; English owns order and image paths
+    src/                      Industry images referenced as src/<filename>
+  home/                     Other home page sections
     home.md                   Home page content: intro, case cards, contact (YAML frontmatter)
     README.md                 How the home page works
     src/                      Home page media: avatar, one folder per case card
@@ -89,7 +97,7 @@ app/
   main.jsx                Entry point: BrowserRouter + global styles
   App.jsx                 Layout (header, footer), routes, scroll to top on navigation
   pages/                  One component per route
-    Home.jsx                Renders the card lane from home.md
+    Home.jsx                Renders the hero and the remaining home sections
     Portfolio.jsx           Stub (title only, not linked)
     Experience.jsx          Renders the timeline under the page title
     Cases.jsx               List of case studies: Heavy UX / Nice UI filter, UX vs UI fight scene, case cards
@@ -131,7 +139,8 @@ An unknown `:caseName` also renders `NotFound`. Every page calls `usePage` from 
 
 | Content | Location |
 |---|---|
-| Home page: intro, case cards, contact | `content/home/home.md` |
+| Home hero text, industry order and images | `content/hero/hero.md`, `hero.ru.md` and `content/hero/src/` |
+| Home page: work, about, contact | `content/home/home.md` |
 | Home page media (avatar, case card videos) | `content/home/src/` |
 | Timeline entries on the Experience page | `content/timeline/timeline.md` |
 | Case studies | `content/cases/<slug>/index.md` |

@@ -4,6 +4,7 @@
 }
 
 .tooltip__trigger {
+  width: calc-size(fit-content, round(up, size, 1px));
   background: none;
   border: none;
   padding: 0;

@@ -1,4 +1,6 @@
+import CaseLink from "./CaseLink.jsx";
 import { Link } from "react-router-dom";
+import { localizedHref } from "../i18n/index.js";
 import "./PillButton.css";
 
 export default function PillButton({
@@ -19,10 +21,11 @@ export default function PillButton({
   const newTabProps = newTab ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
   if (!download && href?.startsWith("/")) {
+    const InternalLink = href.startsWith("/cases/") ? CaseLink : Link;
     return (
-      <Link className={className} to={href} {...newTabProps}>
+      <InternalLink className={className} to={localizedHref(href)} {...newTabProps}>
         {content}
-      </Link>
+      </InternalLink>
     );
   }
 

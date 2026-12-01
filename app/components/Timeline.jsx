@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
-import { timelineItems } from "../lib/timeline.js";
+import { getTimelineItems } from "../lib/timeline.js";
 import TimelineItem from "./TimelineItem.jsx";
 import "./Timeline.css";
 
@@ -51,6 +51,7 @@ function updateDrift(section, driftMax) {
 
 // heading: optional node shown above the stack (the page title)
 export default function Timeline({ heading }) {
+  const timelineItems = getTimelineItems();
   const sectionRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -71,7 +72,7 @@ export default function Timeline({ heading }) {
       window.removeEventListener("resize", update);
       window.removeEventListener("scroll", onScroll);
     };
-  }, []);
+  }, [timelineItems]);
 
   return (
     <main className="timeline-panel">

@@ -1,15 +1,14 @@
 .site-header {
   --header-progress: 0;
   --pill-bg: #fff;
-  --pill-text: #241f21;
+  --pill-text: #1f2022;
   --pill-space: 20px;
   --pill-padding: 10px 20px;
   --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
   --ease-back: cubic-bezier(0.175, 0.885, 0.32, 1.275);
   position: fixed;
-  top: var(--space-4);
-  left: var(--gutter);
-  right: var(--gutter);
+  top: 40px;
+  inset-inline: var(--header-inset);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -17,13 +16,29 @@
   z-index: 10;
   pointer-events: none;
   font-size: 12px;
-  line-height: 16.8px;
+  line-height: 18px;
   font-weight: 600;
   letter-spacing: -0.02em;
   text-transform: uppercase;
   color: var(--pill-text);
   opacity: calc(1 - var(--header-progress));
   transform: translateY(calc(var(--header-progress) * -12px));
+}
+
+.site-header--case {
+  justify-content: flex-end;
+}
+
+.site-header--case .site-header__btn {
+  box-sizing: border-box;
+  inline-size: 4.5em;
+  justify-content: center;
+  padding-inline: 0;
+  block-size: calc(1lh + 20px);
+}
+
+@media (max-width: 760px) {
+  .site-header--case .site-header__btn { block-size: 44px; }
 }
 
 .site-header[data-hidden] > * {
@@ -61,6 +76,7 @@
 }
 
 .site-header__pill {
+  width: calc-size(fit-content, round(up, size, 1px));
   position: relative;
   padding: var(--pill-padding);
   color: inherit;
@@ -119,11 +135,12 @@
 }
 
 .site-header__btn {
+  width: calc-size(fit-content, round(up, size, 1px));
   display: inline-flex;
   align-items: center;
   padding: var(--pill-padding);
   border: 0;
-  border-radius: 12.5px;
+  border-radius: 13px;
   background: var(--pill-bg);
   color: inherit;
   font: inherit;
@@ -143,6 +160,12 @@
     --pill-space: 1vw;
     --pill-padding: 0.5vw 1vw;
   }
+  @supports (padding: round(1vw, 1px)) {
+    .site-header {
+      --pill-space: round(1vw, 1px);
+      --pill-padding: round(.5vw, 1px) round(1vw, 1px);
+    }
+  }
 }
 
 /* desktop: the wrapper is transparent and the toggle is not shown */
@@ -158,6 +181,7 @@
 /* phones: only a Menu button on the right, the rest drops down under it */
 @media (max-width: 760px) {
   .site-header {
+    top: 20px;
     --pill-padding: 13px 20px;
     justify-content: flex-end;
     align-items: flex-start;
@@ -179,7 +203,7 @@
     padding: 8px;
     border-radius: 24px;
     background: var(--pill-bg);
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 8px 32px rgb(var(--color-overlay-rgb) / 0.149);
     pointer-events: auto;
   }
 
@@ -198,7 +222,7 @@
   /* other pages are a bit grey; the current one is black with a dot */
   .site-header__pill {
     border-radius: 16px;
-    color: rgba(36, 31, 33, 0.5);
+    color: rgb(31 33 35 / 50%);
   }
 
   .site-header__pill.is-active {
@@ -229,6 +253,8 @@
       background-color 0.35s ease;
   }
 
+  .site-header__pill { width: auto; }
+
   /* the desktop pill spacing is drawn by the hidden shape */
   .site-header__pill:is(.is-hover, .is-active):not(:first-of-type),
   .site-header__pill:is(.is-hover, .is-active):not(:last-of-type) {
@@ -243,7 +269,7 @@
     margin: -2px 0 0;
   }
 
-  .site-header__actions {
+  .site-header__menu .site-header__actions {
     justify-content: flex-start;
     gap: 8px;
     padding-top: 8px;
@@ -251,14 +277,14 @@
 
   /* panel radius 24px = item radius 16px + panel padding 8px, so the corners
      are concentric */
-  .site-header__actions .site-header__btn {
+  .site-header__menu .site-header__actions .site-header__btn {
     background: var(--color-bg);
     border-radius: 16px;
   }
 
   /* Download CV takes the free width, so the buttons end 8px from the right
      edge of the panel, like on the left and at the bottom */
-  .site-header__actions .site-header__btn:first-child {
+  .site-header__menu .site-header__btn:first-child {
     flex: 1;
     justify-content: center;
   }
@@ -271,6 +297,7 @@
   }
 
   .site-header__label {
+    width: calc-size(max-content, round(up, size, 1px));
     display: inline-block;
     transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
@@ -298,7 +325,7 @@
   }
 
   .site-header__actions .site-header__btn:hover {
-    background: #e6e6e6;
+    background: #e5e6e8;
     opacity: 1;
   }
 
@@ -307,13 +334,13 @@
   }
 
   .site-header__pill:not(.is-active):active::before {
-    background: #dcdcdc;
+    background: var(--color-panel);
     transform: scale(0.95);
     transition-duration: 0.25s;
   }
 
   .site-header__actions .site-header__btn:active {
-    background: #dcdcdc;
+    background: var(--color-panel);
     transform: scale(0.96);
   }
 
@@ -332,42 +359,4 @@
   .site-header__pill.is-active {
     transition: none;
   }
-}
-
-/* Case study: cross in the top right corner instead of the menu. */
-.site-close {
-  position: fixed;
-  top: var(--space-4);
-  right: var(--gutter);
-  width: 32px;
-  height: 32px;
-  z-index: 10;
-}
-
-.site-close::before,
-.site-close::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--color-text-muted);
-  transform: rotate(45deg);
-}
-
-.site-close::after {
-  transform: rotate(-45deg);
-}
-
-.site-close:hover::before,
-.site-close:hover::after {
-  background: var(--color-text);
-}
-
-.case-language {
-  position: fixed;
-  top: 1rem;
-  left: 1rem;
-  z-index: 10;
 }

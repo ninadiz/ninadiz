@@ -1,6 +1,6 @@
 # Reviewing Russian translations before deployment
 
-English is the source language. The home page, timeline, and case studies live in `content/home/home.md`, `content/timeline/timeline.md`, and `content/cases/<slug>/index.md`. Each Russian translation is a sibling file with the suffix `.ru.md`. The author can edit the Russian wording independently.
+English is the source language. The home hero, remaining home page sections, timeline, and case studies live in `content/hero/hero.md`, `content/home/home.md`, `content/timeline/timeline.md`, and `content/cases/<slug>/index.md`. Each Russian translation is a sibling file with the suffix `.ru.md`. The author can edit the Russian wording independently.
 
 ## Review in chat
 

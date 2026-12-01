@@ -1,5 +1,7 @@
-import { lazy, Suspense, useEffect } from "react";
-import { Routes, Route, useLocation, useMatch } from "react-router-dom";
+import { lazy, Suspense, useEffect, useLayoutEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import CaseHoverCursor from "./components/CaseHoverCursor.jsx";
+import { getLocale, pagePath } from "./i18n/index.js";
 import Header from "./components/Header.jsx";
 import Footer from "./components/Footer.jsx";
 import Home from "./pages/Home.jsx";
@@ -20,18 +22,23 @@ const Agentation = import.meta.env.DEV
   ? lazy(() => import("agentation").then((m) => ({ default: m.Agentation })))
   : null;
 
-function useScrollToTop() {
-  const { pathname } = useLocation();
+function RouteScroll() {
+  const location = useLocation();
+  const pathname = pagePath(location.pathname);
+  const y = location.state?.caseReturn?.scrollY ?? 0;
 
   useEffect(() => {
-    scrollToImmediate(0);
-  }, [pathname]);
+    scrollToImmediate(y);
+  }, [pathname, y]);
+  return null;
 }
 
 export default function App() {
-  const isCaseStudy = Boolean(useMatch(CASE_STUDY_PATH));
+  const pathname = pagePath(useLocation().pathname);
+  const isCaseStudy = /^\/cases\/[^/]+\/?$/.test(pathname);
+  const locale = getLocale();
+  useLayoutEffect(() => { document.documentElement.lang = locale; }, [locale]);
   useStringTune({ nativeScroll: isCaseStudy });
-  useScrollToTop();
 
   return (
     <>
@@ -46,8 +53,10 @@ export default function App() {
         <Route path={CASE_STUDY_PATH} element={<CaseStudy />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <RouteScroll />
       </Suspense>
       <Footer />
+      {(pathname === "/" || /^\/cases\/?$/.test(pathname)) && <CaseHoverCursor key={pathname} />}
       {Agentation && (
         <Suspense fallback={null}>
           <Agentation />

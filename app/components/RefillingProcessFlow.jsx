@@ -1,4 +1,4 @@
-import { t } from "../i18n/index.js";
+import { getLocale, t } from "../i18n/index.js";
 import { useEffect, useMemo, useState } from "react";
 import {
   ReactFlow,
@@ -38,14 +38,14 @@ const BLUE = "#0369a1";
 const TEAL = "#0f766e";
 const INDIGO = "#4338ca";
 const BROWN = "#92400e";
-const ROOT_COLOR = "#0f172a";
+const ROOT_COLOR = "#161718";
 
 const NODE_DEFS = [
   {
     id: "feedback",
-    actor: t("flow.feedback.actor"),
-    subheader: t("flow.feedback.subheader"),
-    description: t("flow.feedback.description"),
+    actor: "flow.feedback.actor",
+    subheader: "flow.feedback.subheader",
+    description: "flow.feedback.description",
     icon: Headphones,
     color: ROOT_COLOR,
     x: COL[0],
@@ -54,9 +54,9 @@ const NODE_DEFS = [
 
   {
     id: "thinking",
-    actor: t("flow.thinking.actor"),
-    subheader: t("flow.thinking.subheader"),
-    description: t("flow.thinking.description"),
+    actor: "flow.thinking.actor",
+    subheader: "flow.thinking.subheader",
+    description: "flow.thinking.description",
     icon: PenTool,
     color: BLUE,
     x: COL[1],
@@ -64,9 +64,9 @@ const NODE_DEFS = [
   },
   {
     id: "design-wizards",
-    actor: t("flow.design-wizards.actor"),
-    subheader: t("flow.design-wizards.subheader"),
-    description: t("flow.design-wizards.description"),
+    actor: "flow.design-wizards.actor",
+    subheader: "flow.design-wizards.subheader",
+    description: "flow.design-wizards.description",
     icon: PenTool,
     color: BLUE,
     x: COL[2],
@@ -76,9 +76,9 @@ const NODE_DEFS = [
 
   {
     id: "mobile-team",
-    actor: t("flow.mobile-team.actor"),
-    subheader: t("flow.mobile-team.subheader"),
-    description: t("flow.mobile-team.description"),
+    actor: "flow.mobile-team.actor",
+    subheader: "flow.mobile-team.subheader",
+    description: "flow.mobile-team.description",
     icon: Code2,
     color: TEAL,
     x: COL[4],
@@ -86,9 +86,9 @@ const NODE_DEFS = [
   },
   {
     id: "usability-mobile",
-    actor: t("flow.usability-mobile.actor"),
-    subheader: t("flow.usability-mobile.subheader"),
-    description: t("flow.usability-mobile.description"),
+    actor: "flow.usability-mobile.actor",
+    subheader: "flow.usability-mobile.subheader",
+    description: "flow.usability-mobile.description",
     icon: ClipboardCheck,
     color: TEAL,
     x: COL[5],
@@ -96,9 +96,9 @@ const NODE_DEFS = [
   },
   {
     id: "qa-mobile",
-    actor: t("flow.qa-mobile.actor"),
-    subheader: t("flow.qa-mobile.subheader"),
-    description: t("flow.qa-mobile.description"),
+    actor: "flow.qa-mobile.actor",
+    subheader: "flow.qa-mobile.subheader",
+    description: "flow.qa-mobile.description",
     icon: CheckCircle2,
     color: TEAL,
     x: COL[6],
@@ -107,9 +107,9 @@ const NODE_DEFS = [
   },
   {
     id: "release-mobile",
-    actor: t("flow.release-mobile.actor"),
-    subheader: t("flow.release-mobile.subheader"),
-    description: t("flow.release-mobile.description"),
+    actor: "flow.release-mobile.actor",
+    subheader: "flow.release-mobile.subheader",
+    description: "flow.release-mobile.description",
     icon: Rocket,
     color: TEAL,
     x: COL[7],
@@ -119,9 +119,9 @@ const NODE_DEFS = [
 
   {
     id: "firmware-developer",
-    actor: t("flow.firmware-developer.actor"),
-    subheader: t("flow.firmware-developer.subheader"),
-    description: t("flow.firmware-developer.description"),
+    actor: "flow.firmware-developer.actor",
+    subheader: "flow.firmware-developer.subheader",
+    description: "flow.firmware-developer.description",
     icon: Code2,
     color: BLUE,
     x: COL[3],
@@ -130,9 +130,9 @@ const NODE_DEFS = [
 
   {
     id: "webgui-team",
-    actor: t("flow.webgui-team.actor"),
-    subheader: t("flow.webgui-team.subheader"),
-    description: t("flow.webgui-team.description"),
+    actor: "flow.webgui-team.actor",
+    subheader: "flow.webgui-team.subheader",
+    description: "flow.webgui-team.description",
     icon: Monitor,
     color: INDIGO,
     x: COL[4],
@@ -141,9 +141,9 @@ const NODE_DEFS = [
 
   {
     id: "rnd-eng",
-    actor: t("flow.rnd-eng.actor"),
-    subheader: t("flow.rnd-eng.subheader"),
-    description: t("flow.rnd-eng.description"),
+    actor: "flow.rnd-eng.actor",
+    subheader: "flow.rnd-eng.subheader",
+    description: "flow.rnd-eng.description",
     icon: FlaskConical,
     color: BROWN,
     x: COL[1],
@@ -151,9 +151,9 @@ const NODE_DEFS = [
   },
   {
     id: "factory",
-    actor: t("flow.factory.actor"),
-    subheader: t("flow.factory.subheader"),
-    description: t("flow.factory.description"),
+    actor: "flow.factory.actor",
+    subheader: "flow.factory.subheader",
+    description: "flow.factory.description",
     icon: Factory,
     color: BROWN,
     x: COL[2],
@@ -161,9 +161,9 @@ const NODE_DEFS = [
   },
   {
     id: "design-instructions",
-    actor: t("flow.design-instructions.actor"),
-    subheader: t("flow.design-instructions.subheader"),
-    description: t("flow.design-instructions.description"),
+    actor: "flow.design-instructions.actor",
+    subheader: "flow.design-instructions.subheader",
+    description: "flow.design-instructions.description",
     icon: PenTool,
     color: BROWN,
     x: COL[3],
@@ -258,12 +258,13 @@ function DesignBranchEdge({ sourceX, sourceY, targetX, targetY, sourcePosition, 
 const edgeTypes = { designBranch: DesignBranchEdge };
 
 export default function RefillingProcessFlow() {
+  const locale = getLocale();
   const { nodes, edges } = useMemo(() => {
     const nodes = NODE_DEFS.map((n) => ({
       id: n.id,
       type: "process",
       position: { x: n.x, y: n.y },
-      data: n,
+      data: { ...n, actor: t(n.actor), subheader: t(n.subheader), description: t(n.description) },
       draggable: true,
     }));
 
@@ -321,7 +322,7 @@ export default function RefillingProcessFlow() {
     });
 
     return { nodes, edges };
-  }, []);
+  }, [locale]);
 
   const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -354,7 +355,7 @@ export default function RefillingProcessFlow() {
         maxZoom={1.5}
         proOptions={{ hideAttribution: true }}
       >
-        <Background color="#cbd5e1" gap={24} />
+        <Background color="#d2d4d6" gap={24} />
         <Controls showInteractive={false} />
         <Panel position="top-right">
           <button

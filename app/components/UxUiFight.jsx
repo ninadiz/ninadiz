@@ -227,12 +227,12 @@ const SPRITES = Object.fromEntries(
   })
 );
 
-const SHARED = { K: "#1a1a1a", S: "#e9b48c", W: "#ffffff", A: "#dfa47c", G: "#b9bec4", H: "#141414" };
+const SHARED = { K: "#191a1c", S: "#e9b48c", W: "#ffffff", A: "#dfa47c", G: "#babec1", H: "#131415" };
 const PALETTES = {
   // blue quilted vest with navy trim, steel mask and bracers, black trousers
-  ux: { ...SHARED, C: "#4a8fd8", L: "#94c4f2", D: "#1b3561", M: "#7f8b9b", B: "#6f7a87", P: "#24262c" },
+  ux: { ...SHARED, C: "#4a8fd8", L: "#94c4f2", D: "#1b3561", M: "#848b91", B: "#737a80", P: "#242628" },
   // yellow vest with black trim, black mask, dark bracers and trousers
-  ui: { ...SHARED, C: "#f0c22e", L: "#ffe68a", D: "#1c1c1c", M: "#2e2e2e", B: "#5e5e5e", P: "#1e1e1e" },
+  ui: { ...SHARED, C: "#f0c22e", L: "#ffe68a", D: "#1b1c1e", M: "#2c2e31", B: "#595f64", P: "#1d1e20" },
   frozen: {
     C: "#cdeeff", L: "#ffffff", D: "#93cdee", M: "#7fb3d6", K: "#5f93b5", S: "#e6f6ff",
     W: "#ffffff", A: "#dff3ff", B: "#a9d6f0", G: "#cfe9f7", P: "#8fbcd9", H: "#5f93b5",
@@ -310,9 +310,9 @@ const RESOLVED = Object.fromEntries(
 );
 
 const LABELS = {
-  all: t("fight.all"),
-  ux: t("fight.ux"),
-  ui: t("fight.ui"),
+  all: "fight.all",
+  ux: "fight.ux",
+  ui: "fight.ui",
 };
 
 function prefersReducedMotion() {
@@ -406,7 +406,7 @@ export default function UxUiFight({ mode = "all" }) {
       className="fight"
       viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
       role="img"
-      aria-label={LABELS[mode] ?? LABELS.all}
+      aria-label={t(LABELS[mode] ?? LABELS.all)}
     >
       <rect className="fight__ground" x={0} y={GROUND} width={VIEW_W} height={1} />
       {PEBBLES.map(([x, y, w]) => (
@@ -436,7 +436,7 @@ export default function UxUiFight({ mode = "all" }) {
             }}
           />
           <g className="fight__move" style={moveStyle(step.spear.tip - 1, spearY - 1, ms)}>
-            <Pixels sprite={KUNAI} fill="#555" />
+            <Pixels sprite={KUNAI} fill="#51565a" />
           </g>
         </>
       )}

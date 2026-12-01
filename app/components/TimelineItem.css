@@ -5,6 +5,7 @@
   top: calc(var(--pin, 0px) - var(--drift, 0px));
   min-height: calc(100vh - var(--pin, 0px) + var(--drift-max, 0px));
   min-height: calc(100dvh - var(--pin, 0px) + var(--drift-max, 0px));
+  min-height: round(100dvh - var(--pin, 0px) + var(--drift-max, 0px), 2px);
   background: var(--card-bg, var(--color-surface));
 }
 
@@ -17,6 +18,7 @@
 .timeline-item:first-child {
   min-height: calc(100vh - var(--timeline-top) - var(--peek));
   min-height: calc(100dvh - var(--timeline-top) - var(--peek));
+  min-height: round(100dvh - var(--timeline-top) - var(--peek), 2px);
 }
 
 .timeline-item:last-child {
@@ -112,7 +114,7 @@
 .timeline-item__title {
   font-family: var(--font-heading);
   font-size: 18px;
-  line-height: 1.25;
+  line-height: 24px;
   letter-spacing: var(--tracking);
   font-weight: var(--weight-regular);
 }
@@ -127,7 +129,7 @@
 
 .timeline-item__subheader {
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 22px;
   color: var(--color-text-muted);
 }
 
@@ -148,7 +150,7 @@
   max-width: 100%;
   border-radius: 10px;
   object-fit: cover;
-  background: rgba(0, 0, 0, 0.08);
+  background: rgb(var(--color-overlay-rgb) / 0.085);
 }
 
 .timeline-item__links {
@@ -170,15 +172,18 @@
 
   .timeline-item__title {
     font-size: 16px;
+    line-height: 20px;
   }
 
   .timeline-item__media {
     align-self: stretch;
+    container-type: inline-size;
   }
 
   .timeline-item__image {
     width: 100%;
     height: auto;
     aspect-ratio: 487 / 274;
+    height: round(100cqw * 274 / 487, 2px);
   }
 }

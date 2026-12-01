@@ -8,7 +8,7 @@ from pathlib import Path
 import subprocess
 
 STATE = Path("scripts/i18n/state.json")
-PATTERNS = ["content/home/home.md", "content/timeline/timeline.md", "content/cases/*/index.md"]
+PATTERNS = ["content/hero/hero.md", "content/home/home.md", "content/timeline/timeline.md", "content/cases/*/index.md"]
 
 
 def read(path):

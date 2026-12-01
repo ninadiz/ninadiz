@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { load } from "js-yaml";
+import { parseCase } from "../app/lib/parseCase.js";
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const DIST = join(ROOT, "dist");
@@ -26,18 +26,6 @@ function toPlainText(markdown) {
 function truncate(text, max) {
   if (text.length <= max) return text;
   return `${text.slice(0, max - 1).trimEnd()}…`;
-}
-
-function parseCase(raw) {
-  const match = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
-  if (!match) return { title: "", description: "", content: raw };
-  const [, frontmatter, content] = match;
-  const data = load(frontmatter) ?? {};
-  return {
-    title: data.title ?? "",
-    description: data.description ?? "",
-    content,
-  };
 }
 
 function findHeroAssetUrl(content) {
