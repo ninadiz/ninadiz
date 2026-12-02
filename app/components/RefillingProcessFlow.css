@@ -68,7 +68,7 @@
   margin-top: 4px;
   font-size: 12px;
   line-height: 18px;
-  color: #3c4044;
+  color: hsl(var(--text-secondary));
 }
 
 .process-node__identity {
@@ -91,6 +91,6 @@
 .process-node__actor {
   font-size: 12px;
   font-weight: 600;
-  color: #26282b;
+  color: hsl(var(--text-primary));
   line-height: 16px;
 }

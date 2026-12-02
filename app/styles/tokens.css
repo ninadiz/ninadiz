@@ -4,14 +4,23 @@
   Values are plain CSS custom properties, no framework prefixes.
 */
 :root {
-  /* Cool neutrals follow the 210° hue of the hero industry labels. */
-  --color-hero-muted: #8d9399;
+  /* Mobbin Light stores HSL channels so semantic colors can alias primitives. */
+  --neutral-0: 0 0% 100%;
+  --neutral-40: 0 0% 68%;
+  --neutral-50: 0 0% 53%;
+  --neutral-60: 0 0% 44%;
+  --neutral-100: 0 0% 8%;
+
+  --text-primary: var(--neutral-100);
+  --text-secondary: var(--neutral-60);
+  --text-tertiary: var(--neutral-50);
+  --text-disabled: var(--neutral-40);
+  --text-inverse: var(--neutral-0);
+
   --color-panel: #dadcde;
   --color-overlay-rgb: 0 15 30;
   --color-bg: #eff0f1;
   --color-surface: #ffffff;
-  --color-text: #000000;
-  --color-text-muted: rgb(var(--color-overlay-rgb) / 0.638);
   --color-line: #000000;
   --color-underline: rgb(var(--color-overlay-rgb) / 0.192);
 

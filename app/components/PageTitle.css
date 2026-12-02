@@ -16,7 +16,7 @@
 }
 
 .page-title__trail {
-  color: var(--color-text-muted);
+  color: hsl(var(--text-secondary));
 }
 
 .page-title__home {
@@ -25,6 +25,6 @@
 }
 
 .page-title__home:hover {
-  color: var(--color-text);
+  color: hsl(var(--text-primary));
   text-decoration: none;
 }

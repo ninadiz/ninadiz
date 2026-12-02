@@ -20,7 +20,7 @@
 }
 
 .fight__text {
-  fill: var(--color-text);
+  fill: hsl(var(--text-primary));
   animation: fight-blink 0.9s steps(1) 3;
 }
 

@@ -51,7 +51,7 @@
   line-height: var(--leading-2xl);
   letter-spacing: var(--tracking);
   font-weight: var(--weight-regular);
-  color: var(--color-text);
+  color: hsl(var(--text-primary));
 }
 
 .case-study__tags {
@@ -60,7 +60,7 @@
   gap: 2px;
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
-  color: var(--color-text-muted);
+  color: hsl(var(--text-secondary));
 }
 
 .case-study__client {
@@ -80,7 +80,7 @@
   font-size: 20px;
   line-height: 24px;
   letter-spacing: var(--tracking);
-  color: #777e85;
+  color: hsl(var(--text-secondary));
 }
 
 .case-study__row {
@@ -94,7 +94,7 @@
   font-size: 20px;
   line-height: 24px;
   letter-spacing: var(--tracking);
-  color: #777e85;
+  color: hsl(var(--text-secondary));
 }
 
 .case-study__row-label {
@@ -124,7 +124,7 @@
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
   letter-spacing: var(--tracking);
-  color: var(--color-text);
+  color: hsl(var(--text-primary));
 }
 
 .case-study__h2 {
@@ -133,14 +133,14 @@
   line-height: var(--leading-xl);
   letter-spacing: var(--tracking);
   font-weight: var(--weight-regular);
-  color: var(--color-text);
+  color: hsl(var(--text-primary));
 }
 
 .case-study__p {
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
   letter-spacing: var(--tracking);
-  color: var(--color-text);
+  color: hsl(var(--text-primary));
 }
 
 .case-study__article sup,
@@ -157,7 +157,7 @@
 .case-study__ul li {
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
-  color: var(--color-text);
+  color: hsl(var(--text-primary));
 }
 
 .case-study__ol {
@@ -176,7 +176,7 @@
   gap: var(--space-2);
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
-  color: var(--color-text);
+  color: hsl(var(--text-primary));
 }
 
 .case-study__ol li::before {
@@ -185,7 +185,7 @@
   flex: 0 0 auto;
   font-size: var(--text-xs);
   line-height: var(--leading-lg);
-  color: var(--color-text);
+  color: hsl(var(--text-primary));
 }
 
 .case-study__li-content {
@@ -219,7 +219,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-muted);
+  color: hsl(var(--text-secondary));
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
   letter-spacing: var(--tracking);
@@ -232,7 +232,7 @@
   margin-top: var(--space-2);
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
-  color: var(--color-text-muted);
+  color: hsl(var(--text-secondary));
   text-align: center;
 }
 

@@ -4,7 +4,7 @@
   font-size: var(--text-lg);
   line-height: var(--leading-lg);
   letter-spacing: var(--tracking);
-  color: var(--color-text-muted);
+  color: hsl(var(--text-secondary));
 }
 
 .page-wide {

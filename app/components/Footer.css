@@ -5,7 +5,7 @@
   line-height: 1.1875;
   line-height: round(1.1875em, 2px);
   background: black;
-  color: white;
+  color: hsl(var(--text-inverse));
   padding-top: 64px;
   font-weight: 600;
 }

@@ -1,6 +1,6 @@
 .new-home {
   background: white;
-  color: black;
+  color: hsl(var(--text-primary));
   font-size: clamp(24px, 2.23vw, 32px);
   font-size: round(clamp(24px, 2.23vw, 32px), 1px);
   line-height: 1.1875;
@@ -53,7 +53,7 @@
   height: 100%;
   object-fit: cover;
 }
-.home-muted { color: var(--color-hero-muted); }
+.home-muted { color: hsl(var(--text-tertiary)); }
 .home-industry-line {
   display: flex;
   align-items: baseline;
@@ -202,7 +202,7 @@
 }
 .home-button-face > span { position: relative; }
 @media (hover: hover) {
-  .home-button:hover .home-button-face { color: white; }
+  .home-button:hover .home-button-face { color: hsl(var(--text-inverse)); }
   .home-button:hover .home-button-face::before { transform: none; border-radius: 0; }
 }
 @media (prefers-reduced-motion: reduce) {

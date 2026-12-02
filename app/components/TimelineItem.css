@@ -130,7 +130,7 @@
 .timeline-item__subheader {
   font-size: 15px;
   line-height: 22px;
-  color: var(--color-text-muted);
+  color: hsl(var(--text-secondary));
 }
 
 .timeline-item__media {
@@ -141,7 +141,7 @@
 }
 
 .timeline-item__image-description {
-  color: var(--color-text-muted);
+  color: hsl(var(--text-secondary));
 }
 
 .timeline-item__image {

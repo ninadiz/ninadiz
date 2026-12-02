@@ -1,7 +1,6 @@
 .site-header {
   --header-progress: 0;
   --pill-bg: #fff;
-  --pill-text: #1f2022;
   --pill-space: 20px;
   --pill-padding: 10px 20px;
   --ease-out: cubic-bezier(0.19, 1, 0.22, 1);
@@ -20,7 +19,7 @@
   font-weight: 600;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: var(--pill-text);
+  color: hsl(var(--text-primary));
   opacity: calc(1 - var(--header-progress));
   transform: translateY(calc(var(--header-progress) * -12px));
 }
@@ -190,7 +189,7 @@
   .site-header__toggle {
     display: inline-flex;
     height: 44px;
-    color: var(--color-text);
+    color: hsl(var(--text-primary));
   }
 
   .site-header__toggle:hover {
@@ -227,11 +226,11 @@
   /* other pages are a bit grey; the current one is black with a dot */
   .site-header__pill {
     border-radius: 16px;
-    color: rgb(31 33 35 / 50%);
+    color: hsl(var(--text-secondary));
   }
 
   .site-header__pill.is-active {
-    color: var(--pill-text);
+    color: hsl(var(--text-primary));
   }
 
   /* the desktop pills have an enlarged hit area; stacked in a list it makes
@@ -317,7 +316,7 @@
   }
 
   .site-header__pill:not(.is-active):hover {
-    color: var(--pill-text);
+    color: hsl(var(--text-primary));
   }
 
   .site-header__pill:not(.is-active):hover .site-header__label {
@@ -335,7 +334,7 @@
   }
 
   .site-header__pill:not(.is-active):active {
-    color: var(--pill-text);
+    color: hsl(var(--text-primary));
   }
 
   .site-header__pill:not(.is-active):active::before {

@@ -25,7 +25,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--color-text-muted);
+  color: hsl(var(--text-secondary));
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
   letter-spacing: var(--tracking);
@@ -56,12 +56,12 @@
 .carousel__nav svg {
   width: 16px;
   height: 16px;
-  stroke: var(--color-text-muted);
+  stroke: rgb(var(--color-overlay-rgb) / 0.638);
   stroke-width: 1;
 }
 
 .carousel__nav:hover svg {
-  stroke: var(--color-text);
+  stroke: black;
 }
 
 .carousel__nav--prev {
@@ -76,7 +76,7 @@
   margin: var(--space-2) 0 0;
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
-  color: var(--color-text-muted);
+  color: hsl(var(--text-secondary));
   text-align: center;
 }
 
@@ -98,7 +98,7 @@
 }
 
 .carousel__dot--active {
-  background: var(--color-text);
+  background: black;
 }
 
 @media (max-width: 760px) {

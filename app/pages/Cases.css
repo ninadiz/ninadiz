@@ -50,7 +50,7 @@
   margin-top: 12px;
   font-size: 14px;
   line-height: 20px;
-  color: var(--color-text-muted);
+  color: hsl(var(--text-secondary));
 }
 
 .cases-list__title {
@@ -91,7 +91,7 @@
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--color-text-muted);
+  color: hsl(var(--text-secondary));
   font: inherit;
   font-size: 14px;
   line-height: 30px;
@@ -101,12 +101,12 @@
 }
 
 .cases-filter__option:hover {
-  color: var(--color-text);
+  color: hsl(var(--text-primary));
 }
 
 .cases-filter__option[aria-pressed="true"] {
   background: var(--color-surface);
-  color: var(--color-text);
+  color: hsl(var(--text-primary));
 }
 
 .cases-filter__option:focus-visible {
@@ -130,7 +130,7 @@
   text-align: center;
   font-size: 14px;
   line-height: 20px;
-  color: var(--color-text-muted);
+  color: hsl(var(--text-secondary));
 }
 
 @media (max-width: 760px) {

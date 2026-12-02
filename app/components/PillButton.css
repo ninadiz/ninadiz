@@ -5,7 +5,7 @@
   height: 30px;
   padding: var(--space-3) var(--space-2);
   border-radius: var(--radius-pill);
-  color: var(--color-text);
+  color: hsl(var(--text-primary));
   font-size: var(--text-xs);
   letter-spacing: normal;
   white-space: nowrap;

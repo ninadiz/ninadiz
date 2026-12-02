@@ -19,7 +19,7 @@
 
 .sector-icon:hover {
   transform: scale(1.12);
-  color: var(--color-text);
+  color: black;
 }
 
 .sector-icon svg {

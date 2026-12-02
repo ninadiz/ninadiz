@@ -27,7 +27,7 @@ body {
 
 body {
   background: var(--color-bg);
-  color: var(--color-text);
+  color: hsl(var(--text-primary));
   font-family: var(--font-sans);
   font-size: var(--text-xs);
   line-height: var(--leading-xs);
@@ -37,7 +37,7 @@ body {
 }
 
 a {
-  color: var(--color-text);
+  color: hsl(var(--text-primary));
   text-decoration: none;
 }
 
@@ -64,4 +64,9 @@ ul {
 button {
   font: inherit;
   color: inherit;
+}
+
+:disabled,
+[aria-disabled="true"] {
+  color: hsl(var(--text-disabled));
 }
