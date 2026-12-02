@@ -8,7 +8,7 @@
   --ease-back: cubic-bezier(0.175, 0.885, 0.32, 1.275);
   position: fixed;
   top: 40px;
-  inset-inline: var(--header-inset);
+  inset-inline: var(--page-inset);
   display: flex;
   justify-content: space-between;
   align-items: center;

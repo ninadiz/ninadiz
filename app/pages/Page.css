@@ -12,7 +12,7 @@
 }
 
 .page-wide > :is(.page-title, .page__subtitle) {
-  margin-inline: var(--header-inset);
+  margin-inline: var(--page-inset);
 }
 
 @media (max-width: 760px) {

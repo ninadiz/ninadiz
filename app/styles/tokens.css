@@ -49,17 +49,21 @@
 
   /* layout */
   --page-padding: 20px;
-  --gutter: 20px; /* side offset of the home header, hero and timeline panel */
-  --header-inset: max(8.333333%, calc((100% - 1200px) / 2));
+  --gutter: 20px;
+  --page-inset: max(8.333333%, calc((100% - 1200px) / 2));
   --content-max-width: 520px;
 }
 
 @supports (inset: round(1%, 1px)) {
-  :root { --header-inset: round(max(8.333333%, calc((100% - 1200px) / 2)), 1px); }
+  :root { --page-inset: round(max(8.333333%, calc((100% - 1200px) / 2)), 1px); }
 }
 
-@media (max-width: 760px) {
-  :root { --header-inset: var(--gutter); }
+@media (760px < width <= 1024px) {
+  :root { --gutter: var(--space-6); }
+}
+
+@media (max-width: 1024px) {
+  :root { --page-inset: var(--gutter); }
 }
 
 @font-face {

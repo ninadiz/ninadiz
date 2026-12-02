@@ -12,6 +12,14 @@
   gap: 20px;
 }
 
+@media (760px < width <= 1024px) {
+  .case-study {
+    width: auto;
+    max-width: none;
+    margin-inline: var(--page-inset);
+  }
+}
+
 .case-study__header {
   display: flex;
   flex-direction: column;
@@ -250,7 +258,7 @@
 
 @media (max-width: 760px) {
   .case-study {
-    padding: var(--space-5) var(--page-padding) 96px;
+    padding: 88px var(--page-padding) 96px;
   }
 
   .case-study__body {

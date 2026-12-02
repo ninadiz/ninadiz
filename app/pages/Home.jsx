@@ -117,11 +117,8 @@ const refillingScreens = Object.values(import.meta.glob(
 function RefillingCard() {
   const item = getCase("refilling-ftue");
   return (
-    <CaseLink className="home-refilling" data-case-hover="light" to={localizedHref(`/cases/${item.slug}`)}>
-      <span className="home-refilling-copy">
-        <span className="home-refilling-meta">{item.client} · {item.date}</span>
-        {getHome().refillingTitle}
-      </span>
+    <CaseLink className="home-refilling" data-case-hover="light" to={localizedHref(`/cases/${item.slug}`)}
+      aria-label={`${item.client} · ${item.date}. ${getHome().refillingTitle}`}>
       <span className="home-refilling-media" aria-hidden="true">
         {refillingScreens.map((src, index) => (
           <span className="home-refilling-lane" key={src}

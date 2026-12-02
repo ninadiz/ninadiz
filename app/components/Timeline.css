@@ -30,7 +30,7 @@
 
 /* Align the title with the header menu. */
 .timeline-panel__head {
-  margin-inline: var(--header-inset);
+  margin-inline: var(--page-inset);
   padding-top: 120px;
 }
 
@@ -42,6 +42,14 @@
   --stack-end-space: 244px;
 }
 
+@media (max-width: 1024px) {
+  .timeline {
+    width: auto;
+    max-width: none;
+    margin-inline: var(--page-inset);
+  }
+}
+
 @media (max-width: 760px) {
   .timeline-panel {
     --stack-end-space: 0px;
@@ -50,13 +58,6 @@
 
   .timeline-panel__head {
     padding-top: var(--space-6);
-  }
-
-  .timeline {
-    width: auto;
-    max-width: none;
-    margin-left: var(--gutter);
-    margin-right: var(--gutter);
   }
 }
 
