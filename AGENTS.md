@@ -63,7 +63,7 @@ The dev server runs at http://localhost:5173. The port is strict (it fails inste
 Deploy: every push to `main` is built and uploaded by GitHub Actions (`.github/workflows/deploy.yml`). How it works, the required secrets and the server requirements are in [DEPLOY.md](DEPLOY.md). Any static host works if it:
 
 - serves `dist/`;
-- falls back to `index.html` for unknown paths, so direct visits to `/portfolio`, `/skills`, `/cases` and `/experience` work. Case pages have their own prerendered `index.html`, so they work without the fallback.
+- falls back to `index.html` for unknown paths, so direct visits to `/skills`, `/cases` and `/experience` work. Case pages have their own prerendered `index.html`, so they work without the fallback.
 
 ## Project structure
 
@@ -98,7 +98,6 @@ app/
   App.jsx                 Layout (header, footer), routes, scroll to top on navigation
   pages/                  One component per route
     Home.jsx                Renders the hero and the remaining home sections
-    Portfolio.jsx           Stub (title only, not linked)
     Experience.jsx          Renders the timeline under the page title
     Cases.jsx               List of case studies: Heavy UX / Nice UI filter, UX vs UI fight scene, case cards
     Skills.jsx              Stub (title and "Work in progress")
@@ -126,7 +125,6 @@ Defined in `app/App.jsx`:
 | Route | Page |
 |---|---|
 | `/` | `Home`: the hero |
-| `/portfolio` | `Portfolio`: an empty stub |
 | `/skills` | `Skills`: an empty stub |
 | `/experience` | `Experience`: the timeline |
 | `/cases` | `Cases`: list of all case studies |
@@ -153,7 +151,6 @@ An unknown `:caseName` also renders `NotFound`. Every page calls `usePage` from 
 
 ## Known limitations
 
-- `Portfolio` (`/portfolio`) is an empty stub and is not linked from the UI.
 - `vuaerizm` is a placeholder case (lorem ipsum), hidden from the `/cases` list (`hidden: true` in its frontmatter) and not linked from the timeline.
 - Case asset lookup is by filename, so duplicate filenames in different subfolders of one case collide (details in [cases/cases.md](content/cases/cases.md#how-assets-are-resolved)).
 - The git remote uses SSH (`git@github.com:ninadiz/ninadiz.git`). The repo is named like the GitHub account, so this README is also the GitHub profile page.

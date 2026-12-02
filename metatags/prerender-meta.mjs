@@ -119,7 +119,7 @@ function main() {
       : template;
     const messages = dictionaries[lang];
     const prefix = lang === "ru" ? "/ru" : "";
-    const pages = ["", "cases", "experience", "portfolio", "skills"].map((route) => ({
+    const pages = ["", "cases", "experience", "skills"].map((route) => ({
       route, title: route ? messages[route] : "", translated: true,
     }));
     for (const slug of slugs) {

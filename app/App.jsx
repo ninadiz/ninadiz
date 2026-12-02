@@ -10,7 +10,6 @@ import { scrollToImmediate, useStringTune } from "./lib/stringTune.js";
 // Home is in the main bundle (the site is usually opened there); the other
 // pages load as separate chunks on first visit, so the home page does not
 // download the Markdown renderer and the case diagrams.
-const Portfolio = lazy(() => import("./pages/Portfolio.jsx"));
 const Experience = lazy(() => import("./pages/Experience.jsx"));
 const Skills = lazy(() => import("./pages/Skills.jsx"));
 const Cases = lazy(() => import("./pages/Cases.jsx"));
@@ -46,7 +45,6 @@ export default function App() {
       <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/portfolio" element={<Portfolio />} />
         <Route path="/skills" element={<Skills />} />
         <Route path="/cases" element={<Cases />} />
         <Route path="/experience" element={<Experience />} />
