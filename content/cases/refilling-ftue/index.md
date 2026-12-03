@@ -5,7 +5,7 @@ description: "B2B SaaS companies allocate about [~9% of ARR](https://www.saas-ca
 client: "Enapter"
 focus: ux
 clientLogo: "src/logo-enapter.svg"
-clientDescription: "Makes AEM electrolysers and energy management tools for renewable energy projects."
+clientDescription: "Hydrogen generator manufacturer. Production lines in 3 countries. Clients in 55+ countries, including Europe, the US, Thailand and Indonesia."
 
 ---
 
